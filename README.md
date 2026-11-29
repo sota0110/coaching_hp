@@ -7,8 +7,7 @@ React 19 / Vite 7、Cloudflare Workers Static Assetsで配信するサイトで�
 
 検索向けの正規URLは https://suimi-harmony.jp/ です。
 
-https://coaching-therapy.jp/ も同じWorkerで配信します。
-新ドメインのDNS有効化・メール認証の進捗は運用手順を参照してください。
+旧ドメイン `coaching-therapy.jp` のサイト配信は廃止し、専用のWorkerで `410 Gone` を返します。
 
 `www` およびHTTPから正式なHTTPS URLへ転送します。workers.devは確認用として残しています。
 

@@ -30,12 +30,12 @@
 
 - 検索向けの正規URLは `https://suimi-harmony.jp/`。
 - Cloudflare FreeのDNS・プロキシとWorkers Routesで配信する。
-- `coaching-therapy.jp/*` と `www.coaching-therapy.jp/*` を `coaching-therapy` に接続済み。
-- apexとwwwの既存Aレコードは `85.131.221.187` を保持し、両方Proxiedへ変更。旧サーバーのファイルは削除していない。Web配信はWorkerのStatic Assetsが担当し、旧サーバーには転送しない。
+- `coaching-therapy.jp/*` と `www.coaching-therapy.jp/*` は廃止済みドメイン専用のWorker `coaching-therapy-retired-domain` に接続し、`410 Gone` を返す。`wrangler.retired-domain.jsonc` で管理する。
+- 旧ドメインのapexとwwwのAレコードはCloudflareのプロキシを有効にし、廃止済みドメイン専用Workerで応答する。
 - ネームサーバーは `erin.ns.cloudflare.com` / `major.ns.cloudflare.com`。
 - Redirect Rule `WWW to coaching-therapy.jp` でwwwをHTTPSのapexへ301転送。パス・クエリを保持。
 - Redirect Rule `HTTPS for coaching-therapy.jp` でapexのHTTPをHTTPSへ301転送。パス・クエリを保持。
-- 本番ビルドは各ページのcanonical・OGP、sitemap.xmlの掲載URL、robots.txtのサイトマップ参照先に `https://suimi-harmony.jp/` を使用する。フォームの許可送信元はWorkerの `SITE_ORIGIN` と `ALIAS_ORIGIN` で設定する。
+- 本番ビルドは各ページのcanonical・OGP、sitemap.xmlの掲載URL、robots.txtのサイトマップ参照先に `https://suimi-harmony.jp/` を使用する。フォームの本番送信元は `SITE_ORIGIN` で設定する。
 - workers.devは確認用URLとして残し、`PREVIEW_ORIGIN` に明示。検索向けのcanonicalは正式ドメインに統一。
 - ResendはVerified / Ready。送信元は `noreply@suimi-harmony.jp`（11月17日に切り替え）。受付テスト制限は解除済み。
 - ユーザーは独自ドメインのメールを利用せずGmailのみを使用。旧MX・SPF・既存DKIM等は保持している。
