@@ -47,6 +47,16 @@ const voiceGroups = [
       '「今までの私で大丈夫！」自分を信じ、子どもを見守れるように',
       '自分の軸を見つけ、学び合える仲間が人生の宝物に',
     ],
+    additionalTestimonials: [
+      {
+        title: '私の人生において、大きなイベントでした',
+        paragraphs: [
+          'たぶん自分の足で探した講座だったら、こんなにオープンマインドで取り組めなかったかなと。',
+          'スイミーさんが、いつもオープンにご自身の経験を踏まえて、分かりやすくお伝えしてくださって、本当にありがたいことでした。',
+          'スイミーさんに出会えたこと、講座を受けられたことが私の人生において、大きなイベントでした。',
+        ].map(paragraph => ({tag: 'p', attrs: {}, children: [paragraph]})),
+      },
+    ],
   },
 ];
 
@@ -84,14 +94,20 @@ export default function VoicesPage({node, render}) {
       <section key={group.title} id={`voice-group-${groupIndex}`}>
         <h2>{group.title}</h2>
         <div className="testimonial-list">
-          {group.items.map((nodes, index) => (
+          {[
+            ...group.items.map((nodes, index) => ({
+              title: group.testimonialTitles[index] ?? text(nodes[0]),
+              paragraphs: readableParagraphs(nodes),
+            })),
+            ...(group.additionalTestimonials ?? []),
+          ].map(({title, paragraphs}, index) => (
             <details className="full-testimonial" key={index}>
               <summary>
                 <span className="voice-number">{String(index + 1).padStart(2, '0')}</span>
-                <span>{group.testimonialTitles[index] ?? text(nodes[0])}</span>
+                <span>{title}</span>
               </summary>
               <blockquote className="testimonial-body">
-                {readableParagraphs(nodes).map((node, key) => render(node, key))}
+                {paragraphs.map((node, key) => render(node, key))}
               </blockquote>
             </details>
           ))}
