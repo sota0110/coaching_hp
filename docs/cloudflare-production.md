@@ -6,7 +6,7 @@
 - Redirect Rules `WWW to suimi-harmony.jp` と `HTTPS for suimi-harmony.jp` を有効化。www・HTTPを新ドメインのHTTPSへ301転送し、パスとクエリを保持。
 - `ALIAS_ORIGIN=https://suimi-harmony.jp` をフォームの許可送信元に追加。旧ドメイン・確認用URLも引き続き許可する。
 - Turnstileの既存ウィジェットに `suimi-harmony.jp` を追加。
-- 検索向けの正式URL（`SITE_ORIGIN`・ビルド時の `SITE_URL`）は `coaching-therapy.jp` を継続使用。
+- 追加時点では検索向けの正規URLに `coaching-therapy.jp` を使用。
 - 新ドメインのネームサーバーは `magdalena.ns.cloudflare.com` / `uriah.ns.cloudflare.com`。お名前.comで変更済みで、Cloudflareの有効化も完了。
 - Resendに新ドメインを追加し、発行されたDKIM（`resend._domainkey`）、送信用CNAME（`rsend` / `send`）、DMARCをCloudflare DNSへ登録。CNAMEはDNS onlyとする。Receivingは無効。
 - 今回の新ドメインはResend Forge（Tokyo）。旧ドメインのMX・SPF構成をコピーせず、Resend画面に表示されたレコードを使用する。
@@ -21,21 +21,21 @@
 - 本番ブランチは `main`。ビルドは有効、プレビュービルドは無効。
 - ビルド: `pnpm test && pnpm build:production`。
 - デプロイ: `pnpm db:migrate:remote && pnpm exec wrangler deploy`。
-- ビルド環境にNode.js 24、公開Turnstile site key、`SITE_URL=https://coaching-therapy.jp/` を設定。
+- ビルド環境にNode.js 24と公開Turnstile site keyを設定。
 - 既存のWorker SecretsとD1を継続使用する。
 - GitHub Pagesは公開停止済み。旧ワークフローを削除し、GitHub Actionsはテスト・通常ビルドのみ実施。
 - トップ画像もGit管理し、自動公開の対象に含めた。
 
 ## 現在の本番受付と独自ドメイン接続
 
-- 正式URL: https://coaching-therapy.jp/
+- 検索向けの正規URLは `https://suimi-harmony.jp/`。
 - Cloudflare FreeのDNS・プロキシとWorkers Routesで配信する。
 - `coaching-therapy.jp/*` と `www.coaching-therapy.jp/*` を `coaching-therapy` に接続済み。
 - apexとwwwの既存Aレコードは `85.131.221.187` を保持し、両方Proxiedへ変更。旧サーバーのファイルは削除していない。Web配信はWorkerのStatic Assetsが担当し、旧サーバーには転送しない。
 - ネームサーバーは `erin.ns.cloudflare.com` / `major.ns.cloudflare.com`。
 - Redirect Rule `WWW to coaching-therapy.jp` でwwwをHTTPSのapexへ301転送。パス・クエリを保持。
 - Redirect Rule `HTTPS for coaching-therapy.jp` でapexのHTTPをHTTPSへ301転送。パス・クエリを保持。
-- `SITE_ORIGIN` とcanonical・OGP・sitemapの正式URLは `https://coaching-therapy.jp`。
+- 本番ビルドは各ページのcanonical・OGP、sitemap.xmlの掲載URL、robots.txtのサイトマップ参照先に `https://suimi-harmony.jp/` を使用する。フォームの許可送信元はWorkerの `SITE_ORIGIN` と `ALIAS_ORIGIN` で設定する。
 - workers.devは確認用URLとして残し、`PREVIEW_ORIGIN` に明示。検索向けのcanonicalは正式ドメインに統一。
 - ResendはVerified / Ready。送信元は `noreply@suimi-harmony.jp`（11月17日に切り替え）。受付テスト制限は解除済み。
 - ユーザーは独自ドメインのメールを利用せずGmailのみを使用。旧MX・SPF・既存DKIM等は保持している。
@@ -52,7 +52,7 @@
 
 ## 構成
 
-- 公開URL: https://coaching-therapy.jp/
+- 公開URL: https://suimi-harmony.jp/
 - Workers Static Assetsで24ページを配信。動的処理は `/api/*` だけを通す。
 - 受付APIはD1へ申し込みとメール送信待ちを同一トランザクションで保存する。
 - Turnstileをサーバーでも検証。送信元、同意、サービス、日時、文字数も検証する。

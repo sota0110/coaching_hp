@@ -5,9 +5,9 @@ React 19 / Vite 7、Cloudflare Workers Static Assetsで配信するサイトで�
 
 ## 公開
 
-現在の公開URL: https://coaching-therapy.jp/
+検索向けの正規URLは https://suimi-harmony.jp/ です。
 
-追加ドメイン: https://suimi-harmony.jp/ （同じWorkerへ接続。URLを保持して表示）。
+https://coaching-therapy.jp/ も同じWorkerで配信します。
 新ドメインのDNS有効化・メール認証の進捗は運用手順を参照してください。
 
 `www` およびHTTPから正式なHTTPS URLへ転送します。workers.devは確認用として残しています。
@@ -22,7 +22,7 @@ Cloudflareの設定:
 - ビルドコマンド: `pnpm test && pnpm build:production`
 - デプロイコマンド: `pnpm db:migrate:remote && pnpm exec wrangler deploy`
 - ルートディレクトリ: `/`
-- ビルド変数: `NODE_VERSION=24`、本番用 `VITE_TURNSTILE_SITE_KEY`、`SITE_URL=https://coaching-therapy.jp/`
+- ビルド変数: `NODE_VERSION=24`、本番用 `VITE_TURNSTILE_SITE_KEY`
 - 本番以外のブランチからの自動公開は無効
 
 Workerの既存Secrets（Turnstile・Resend・送信制限用）はWorkerに保持します。
