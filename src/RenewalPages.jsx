@@ -95,7 +95,7 @@ export function PrivateSessionPage() {
       <div className="three-principles">
         <article><span aria-hidden="true">01</span><h3>安心して話せること</h3><p>話がまとまっていなくても大丈夫。言葉にならない気持ちも含めて、丁寧に伺います。</p></article>
         <article><span aria-hidden="true">02</span><h3>あなただけの時間</h3><p>決まった答えを押しつけず、ご自身が大切にしたいことや、次の一歩を一緒に見つけていきます。</p></article>
-        <article><span aria-hidden="true">03</span><h3>お話を大切に扱うこと</h3><p>人には話しにくいことも、ご自身のペースでお話しください。</p></article>
+        <article><span aria-hidden="true">03</span><h3>あなたのペースを大切に</h3><p>お話しいただいた内容には守秘義務を守ります。無理に話そうとしなくても大丈夫。あなたの心のままにお過ごしください。</p></article>
       </div>
     </section>
     <section>
@@ -217,15 +217,6 @@ export function CourseOverview() {
     <p className="small-note">1回90分。対面またはZoomで、2週間〜1か月に1回を目安に進めます。</p>
     <TextLink href="/bansou-contact/">伴走コースについて問い合わせる</TextLink>
   </section>;
-}
-
-export function CourseSchedule() {
-  return <div className="course-availability">
-    <div className="course-schedule-links">
-      <TextLink href="#course-levels">初級・中上級の違いを見る</TextLink>
-    </div>
-    <div className="action-group"><LineLink>公式LINEで募集案内を見る</LineLink><a className="action-button secondary-button" href={localUrl(therapyInquiryPath)}>講座について問い合わせる</a></div>
-  </div>;
 }
 
 export function AccessPage({mapSrc}) {

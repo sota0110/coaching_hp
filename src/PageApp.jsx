@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { readableCreateElement as createElement, readableText } from './readable-text';
-import SalonPhoto from './SalonPhoto';
+import CoachingCoursePage from './CoachingCoursePage';
 import pageManifest from './page-manifest.json';
 const pageLoaders = import.meta.glob('./pages/*.json', { import: 'default' });
 import { localUrl, localCss } from './paths';
@@ -11,8 +11,8 @@ import SiteFooter from './SiteFooter';
 import './content-adjustments.css';
 import VoicesPage from './VoicesPage';
 import { BookingLink, LineLink, TextLink } from './CallToAction';
-import { extraPages, pageTitles, customPageTitles, siteName, formRoutes, bookingPath, inquiryTopics, therapyInquiryPath, workshopInquiryPath, maintenancePricing, formatPrice } from './site-config';
-import { AccessPage, BookingPage, CourseOverview, CourseSchedule, FAQPage, FirstVisitPage, InquiryPage, LaunchNewsArticle, PrivacyPage, PrivateSessionPage, ProfilePage, PublicationNews, ServiceDirectory, launchNewsPath, launchNewsSummary } from './RenewalPages';
+import { extraPages, pageTitles, customPageTitles, siteName, formRoutes, bookingPath, therapyInquiryPath, workshopInquiryPath, maintenancePricing, formatPrice } from './site-config';
+import { AccessPage, BookingPage, CourseOverview, FAQPage, FirstVisitPage, InquiryPage, LaunchNewsArticle, PrivacyPage, PrivateSessionPage, ProfilePage, PublicationNews, ServiceDirectory, launchNewsPath, launchNewsSummary } from './RenewalPages';
 
 export function createPageApp(route) {
   const pageFile = pageManifest[route];
@@ -90,9 +90,6 @@ export function createPageApp(route) {
     }
     if (node.tag === 'style' || node.tag === 'script') return null;
     if (route === '/メンテナンスセッション/' && node.attrs.class === 'gh-care-mark') return null;
-    if (route === '/コーチング＆セラピー講座/' && node.tag === 'h3' && nodeText(node) === 'プライベートセッション') {
-      return <h3 key={key} className="gh-card-title course-private-session-title"><span className="heading-phrase">プライベートセッション</span></h3>;
-    }
     if (['archive-header', 'comments-area'].includes(node.attrs.class)) return null;
     if (node.attrs.id === 'site-header') return <SiteHeader key={key} node={node}/>;
     if (node.attrs.class?.includes('sub-section') && !node.children.length) return null;
@@ -116,7 +113,6 @@ export function createPageApp(route) {
     }
     if (node.attrs.class === 'gh-hero-title') {
       if (route === '/伴走コース/' || route === '/メンテナンスセッション/') return null;
-      if (route === '/コーチング＆セラピー講座/') return <h2 key={key} className="gh-hero-title">初級コースで学ぶ、こころの整え方</h2>;
     }
     if (route === '/伴走コース/' && node.attrs.class === 'gh-hero-copy') return <div className="gh-hero-copy" key={key}><p>一人ひとりの目指したい姿やペースに合わせて、自分自身と丁寧に向き合い、気づきを日常の変化につなげていく継続コースです。</p></div>;
     if (node.attrs.class?.includes('vk_post_excerpt') && nodeText(node).includes('この度ホームページを立ち上げました')) {
@@ -125,9 +121,6 @@ export function createPageApp(route) {
     if (node.attrs.class?.includes('entry-header')) return <div className="entry-meta-wrap" key={key}>{node.children.filter(child=>typeof child==='string'||!/^h[1-6]$/.test(child.tag)).map((child,i)=>renderNode(child,i))}</div>;
     const props = { ...reactProps(node.attrs), key };
     const tag = node.tag === 'main' ? 'div' : node.attrs.class === 'gh-eyebrow' ? 'p' : node.tag === 'h1' ? 'h2' : node.tag === 'h5' && node.attrs.class?.includes('vk_post_title') ? 'h2' : node.tag;
-    if (route === '/コーチング＆セラピー講座/' && node.tag === 'section' && node.children.some(child => child?.attrs?.class === 'gh-course-grid')) {
-      props.id = 'course-levels';
-    }
     if (route === '/単発講座/' && node.attrs.class === 'gh-course') {
       const heading = node.children.find(child => child?.attrs?.class === 'gh-course-head');
       props.id = nodeText(heading).includes('ママ知る') ? 'workshop-mama' : 'workshop-couples';
@@ -174,14 +167,6 @@ export function createPageApp(route) {
       props.poster = localUrl('/assets/4f5754040abafabe.jpg');
     }
     const children = node.children.map((child, i) => renderNode(child, i, inHeading || /^h[1-6]$/.test(node.tag)));
-    if (route === '/コーチング＆セラピー講座/' && node.attrs.class === 'gh-hero') {
-      children.push(<SalonPhoto key="workshop-photo" scene="small-group-workshop" className="course-scene"/>);
-    }
-    if (route === '/コーチング＆セラピー講座/' && node.tag === 'article' && node.attrs.class?.startsWith('gh-course-card')) {
-      const course = node.attrs.class.includes('is-primary') ? 'beginner' : 'advanced';
-      const label = inquiryTopics['コーチング＆セラピー講座'][course];
-      children.push(<TextLink key="course-inquiry" href={`${therapyInquiryPath}?course=${course}`}>{label}について問い合わせる</TextLink>);
-    }
     if (route === '/メンテナンスセッション/' && node.attrs.class === 'gh-hero') {
       children.push(<div key="maintenance-rate" className="maintenance-quick-info">
         <p><strong>{maintenancePricing.minutes}分・{formatPrice(maintenancePricing.regular)}</strong></p>
@@ -220,6 +205,7 @@ export function createPageApp(route) {
     if(route==='/')body=<HomeContent/>;
     else if(route==='/はじめての方へ/')body=<FirstVisitPage/>;
     else if(route==='/コーチング/')body=<PrivateSessionPage/>;
+    else if(route==='/コーチング＆セラピー講座/')body=<CoachingCoursePage/>;
     else if(isBookingPage)body=<BookingPage/>;
     else if(formRoutes.has(route))body=<InquiryPage route={route}/>;
     else if(route==='/よくある質問/')body=<FAQPage/>;
@@ -234,7 +220,6 @@ export function createPageApp(route) {
       const importedContent = (main?.children ?? []).map((node, index) => renderNode(node, index));
       body = <>
         {route === '/伴走コース/' && <CourseOverview/>}
-        {route === '/コーチング＆セラピー講座/' && <CourseSchedule/>}
         {route === '/単発講座/' && <nav className="topic-links workshop-links" aria-label="単発講座の一覧">
           <a href="#workshop-mama">ママ知る講座</a><a href="#workshop-couples">仲良し夫婦講座</a>
         </nav>}

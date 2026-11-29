@@ -188,7 +188,6 @@ body.renewal-site { font-size:16px; line-height:1.95; }
 .session-description-photo { float:right; width:42%; margin:8px 0 24px 36px; }
 .massage-photo { max-width:500px; margin:0 auto 32px; }
 .welcome-gathering { max-width:520px; margin:36px auto 56px; }
-.course-scene { max-width:640px; margin:36px auto 0; }
 @media (max-width:700px) {
   .session-description-photo { float:none; width:100%; max-width:500px; margin:0 auto 28px; }
   .welcome-gathering { margin-block:28px 40px; }
@@ -283,11 +282,25 @@ body.renewal-site { font-size:16px; line-height:1.95; }
 .course-price-grid strong { font-family:var(--serif); font-size:30px; font-weight:500; color:var(--green); }
 .course-price-grid small { font-family:var(--sans); font-size:14px; }
 .course-overview > .small-note { margin-top:18px; }
-.course-availability { padding:24px 28px; background:var(--soft); border:1px solid var(--line); margin-bottom:44px; }
-.course-availability h2 { font-size:24px; margin-bottom:12px; }
-.course-availability p { font-size:16px; margin-bottom:12px; }
-.course-availability .action-group { margin-top:16px; }
-.course-schedule-links { display:flex; flex-wrap:wrap; gap:0 24px; }
+.course-opening, .course-dialogue { display:grid; grid-template-columns:3fr 2fr; gap:clamp(24px,4vw,48px); align-items:center; }
+.course-opening h2 { font-size:clamp(25px,3vw,36px); }
+.course-opening .salon-scene, .course-dialogue .salon-scene { margin:0; }
+.course-opening .action-group .action-button { flex:1 1 auto; }
+.course-introduction, .course-dialogue { margin-top:36px; }
+.course-dialogue { grid-template-columns:2fr 3fr; }
+.course-dialogue p:last-child, .coaching-course-page .gentle-callout > p:last-child { margin-bottom:0; }
+.coaching-course-page .numbered-flow p + p { margin-top:.75em; }
+.coaching-course-page .course-level { border-top:2px solid var(--line); padding-top:32px; }
+.coaching-course-page .course-level h3:not(:first-of-type) { margin-top:32px; }
+.course-facts { background:white; }
+.course-facts + .small-note, .coaching-course-page details + .small-note { margin-top:16px; }
+.course-dates { list-style:none; padding:0; margin:0; }
+.course-dates li { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 16px; padding:8px 0; }
+.course-dates li + li { border-top:1px solid var(--line); }
+.course-dates li > span { color:var(--muted); font-size:14px; }
+.course-dates time { font-variant-numeric:tabular-nums; }
+.course-price strong { color:var(--green); font-size:1.5em; }
+.coaching-course-page .testimonial-body { margin-inline:0; }
 .maintenance-quick-info { margin-top:24px; padding-top:18px; border-top:1px solid var(--line); color:var(--green); text-align:left; }
 .renewal-site .entry-body .maintenance-quick-info p { margin:0 0 6px; font-size:18px; }
 .workshop-links { max-width:960px; margin:0 auto 32px; }
@@ -439,7 +452,8 @@ body.renewal-site { font-size:16px; line-height:1.95; }
   .course-price-grid p { grid-column:1; font-size:14px; margin:0; }
   .course-price-grid strong { grid-column:2; grid-row:1 / span 2; align-self:center; font-size:27px; }
   .course-price-grid small { display:block; font-size:13px; }
-  .course-availability { padding:20px; margin-bottom:32px; }
+  .course-opening, .course-dialogue { grid-template-columns:1fr; }
+  .course-opening .salon-scene, .course-dialogue .salon-scene { width:min(100%,440px); margin-inline:auto; }
   .station-map iframe { height:300px; }
   .renewal-site .entry-body .gh-hero-title { font-size:28px; }
   .renewal-site .entry-body .gh-card-title { font-size:23px; }

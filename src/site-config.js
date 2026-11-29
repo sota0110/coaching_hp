@@ -43,6 +43,7 @@ export const pageTitles = {
   '/contact/': 'お問い合わせ・予約',
 };
 export const customPageTitles = {
+  '/コーチング＆セラピー講座/': 'コーチング＆セラピー講座',
   '/': siteName, '/はじめての方へ/':'はじめての方へ', '/コーチング/':'プライベートコーチング相談',
   '/trial-session-booking/':'プライベートコーチング相談のお申し込み',
   '/coaching-course-contact/':'プライベートコーチング相談のお申し込み',
