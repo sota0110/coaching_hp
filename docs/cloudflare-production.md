@@ -33,8 +33,7 @@
 - `coaching-therapy.jp/*` と `www.coaching-therapy.jp/*` は廃止済みドメイン専用のWorker `coaching-therapy-retired-domain` に接続し、`410 Gone` を返す。`wrangler.retired-domain.jsonc` で管理する。
 - 旧ドメインのapexとwwwのAレコードはCloudflareのプロキシを有効にし、廃止済みドメイン専用Workerで応答する。
 - ネームサーバーは `erin.ns.cloudflare.com` / `major.ns.cloudflare.com`。
-- Redirect Rule `WWW to coaching-therapy.jp` でwwwをHTTPSのapexへ301転送。パス・クエリを保持。
-- Redirect Rule `HTTPS for coaching-therapy.jp` でapexのHTTPをHTTPSへ301転送。パス・クエリを保持。
+- 旧ドメインのRedirect Rules `WWW to coaching-therapy.jp` と `HTTPS for coaching-therapy.jp` は無効。HTTPとHTTPSのどちらでも直接410を返す。
 - 本番ビルドは各ページのcanonical・OGP、sitemap.xmlの掲載URL、robots.txtのサイトマップ参照先に `https://suimi-harmony.jp/` を使用する。フォームの本番送信元は `SITE_ORIGIN` で設定する。
 - workers.devは確認用URLとして残し、`PREVIEW_ORIGIN` に明示。検索向けのcanonicalは正式ドメインに統一。
 - ResendはVerified / Ready。送信元は `noreply@suimi-harmony.jp`（11月17日に切り替え）。受付テスト制限は解除済み。
