@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "coaching-therapy-retired-domain",
+  "main": "worker/retired-domain.js",
+  "compatibility_date": "2026-11-13",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "coaching-therapy.jp/*", "zone_name": "coaching-therapy.jp" },
+    { "pattern": "www.coaching-therapy.jp/*", "zone_name": "coaching-therapy.jp" }
+  ]
+}
